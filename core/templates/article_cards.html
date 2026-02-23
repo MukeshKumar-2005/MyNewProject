@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Latest News</h2>
+
+{% if articles %}
+<div class="card-grid">
+    {% for article in articles %}
+    <div class="card">
+        {% if article.image %}
+        <img src="{{ article.image.url }}" alt="{{ article.title }}">
+        {% endif %}
+
+        <div class="card-body">
+            <p class="date">
+                {{ article.created_at|date:"F d, Y" }}
+            </p>
+
+            <h3 class="title">
+                {{ article.title }}
+            </h3>
+
+            <p class="description">
+                {{ article.description|truncatewords:20 }}
+            </p>
+
+            <a href="{% url 'article_detail' article.id %}" class="read-more">
+                Read More →
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p>No articles available.</p>
+{% endif %}
+
+{% endblock %}

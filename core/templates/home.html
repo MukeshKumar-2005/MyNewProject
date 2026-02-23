@@ -1,0 +1,207 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+        }
+
+        /* HEADER */
+        header {
+            background-color: #5da7d1;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* USER INFO */
+        .user-info {
+            font-size: 18px;
+            color: #5da7d1;
+            margin-bottom: 20px;
+        }
+
+        /* POSTS HEADER */
+        .posts-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .posts-header h2 {
+            margin: 0;
+            color: #5da7d1;
+        }
+
+        .add-post-btn {
+            background-color: #4f46e5;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .add-post-btn:hover {
+            background-color: #4338ca;
+        }
+
+        /* POSTS GRID */
+        .posts-wrapper {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        /* POST CARD */
+        .post-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 22px rgba(0,0,0,0.2);
+        }
+
+        .post-title {
+            text-align: center;
+            color: #8c87f2;
+            margin-bottom: 15px;
+        }
+
+        .post-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .post-desc {
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .post-card small {
+            display: block;
+            text-align: right;
+            color: #999;
+        }
+
+        /* ACTION BUTTONS */
+        .post-actions {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .btn-edit,
+        .btn-delete {
+            padding: 8px 16px;
+            margin: 0 6px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+        }
+
+        .btn-edit {
+            background-color: #10b981;
+        }
+
+        .btn-edit:hover {
+            background-color: #059669;
+        }
+
+        .btn-delete {
+            background-color: #ef4444;
+        }
+
+        .btn-delete:hover {
+            background-color: #b91c1c;
+        }
+        
+
+        
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Welcome to the User Dashboard</h2>
+    <a class="nav-link" href="{% url 'logout' %}">Logout</a>
+
+</header>
+
+<main class="container">
+
+    <!-- USER INFO -->
+    <div class="user-info">
+        <strong>{{ current_user.username }}</strong> has posted
+        <strong>{{ current_user.posts.count }}</strong> posts
+    </div>
+
+    <!-- HEADER + ADD POST -->
+    <div class="posts-header">
+        <h2>Your Posts:</h2>
+        <a href="{% url 'add_post' %}" class="add-post-btn">+ Add Post</a>
+    </div>
+    
+
+    <a href="{% url 'update_profile' request.user.id %}" class="btn btn-success">Update Profile</a>
+
+    <!-- POSTS -->
+    <div class="posts-wrapper">
+        {% for post in posts %}
+        <div class="post-card">
+
+            <h3 class="post-title">Title : {{ post.title }}</h3>
+
+            {% if post.image %}
+            <img src="{{ post.image.url }}" class="post-image" alt="{{ post.title }}">
+            {% endif %}
+
+            <p class="post-desc">
+                <strong>Description :</strong> {{ post.description }}
+            </p>
+
+            <small>{{ post.created_at|date:"M d, Y H:i" }}</small>
+
+            <div class="post-actions">
+                <a href="{% url 'edit_post' post.id %}" class="btn-edit">Edit</a>
+                <a href="{% url 'delete_post' post.id %}"
+                   class="btn-delete"
+                   onclick="return confirm('Are you sure you want to delete this post?');">
+                   Delete
+                </a>
+            </div>
+
+        </div>
+        {% empty %}
+            <p style="text-align:center;color:#666;">You have not posted anything yet.</p>
+        {% endfor %}
+        
+        
+    </div>
+
+</main>
+
+</body>
+</html>

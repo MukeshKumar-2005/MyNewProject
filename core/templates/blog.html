@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Blog{% endblock %}
+{% block content %}
+
+<!-- Add CSS for cards -->
+<style>
+    h1 {
+        text-align: center;
+        margin: 20px 0;
+    }
+
+    .posts-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;  /* space between cards */
+        padding: 20px 0;
+    }
+
+    .post-card {
+        background-color: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        width: 45%;           
+        max-width: 600px;     
+        padding: 15px;
+        transition: transform 0.2s;
+    }
+    .post-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .post-card img {
+        width: 100%;
+        height: 250px;       
+        object-fit: cover;
+        border-radius: 8px;
+        margin-bottom: 10px;
+    }
+
+    .post-card h2 {
+        font-size: 20px;
+        margin: 10px 0 5px 0;
+    }
+
+    .post-card p {
+        font-size: 14px;
+        color: #555;
+    }
+
+    .post-card .meta {
+        font-size: 12px;
+        color: #999;
+        margin-top: 10px;
+    }
+</style>
+
+<!-- page-title -->
+<section class="page-title bg-cover" data-background="{% static 'core/images/backgrounds/page-title.jpg' %}">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 text-center">
+        <h1 class="display-1 text-white font-weight-bold font-primary">Our Blog</h1>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- /page-title -->
+
+<!-- blog -->
+<div class="posts-container">
+    {% for post in posts %}
+        <div class="post-card">
+            <h2>Title : {{ post.title }}</h2>
+            {% if post.image %}
+                <img src="{{ post.image.url }}">
+            {% endif %}
+             <p>Description : {{ post.description }}</p>
+            <p class="meta">By: {{ post.user.username }} | {{ post.created_at }}</p>
+        </div>
+    {% empty %}
+        <p style="text-align:center;">No posts yet.</p>
+    {% endfor %}
+</div>
+<!-- /blog -->
+
+{% endblock %}

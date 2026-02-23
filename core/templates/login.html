@@ -1,0 +1,55 @@
+{% load socialaccount %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { height: 100vh; background: linear-gradient(135deg, #667eea, #764ba2); display: flex; align-items: center; justify-content: center; }
+        .login-box { background: #fff; width: 360px; padding: 30px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+        .login-box h1 { text-align: center; margin-bottom: 10px; color: #333; }
+        .login-box p { text-align: center; font-size: 14px; color: #777; margin-bottom: 20px; }
+        form p { margin-bottom: 15px; }
+        form label { font-size: 14px; color: #555; }
+        form input { width: 100%; padding: 10px; margin-top: 5px; border-radius: 6px; border: 1px solid #ccc; outline: none; }
+        form input:focus { border-color: #667eea; }
+        button { width: 100%; padding: 10px; background: #667eea; border: none; color: white; font-size: 16px; border-radius: 6px; cursor: pointer; margin-top: 10px; }
+        button:hover { background: #5a67d8; }
+        .signup-link { text-align: center; margin-top: 15px; font-size: 14px; }
+        .signup-link a { color: #667eea; text-decoration: none; font-weight: 600; }
+        .error-message { color: red; font-size: 14px; margin-bottom: 10px; text-align: center; }
+    </style>
+</head>
+<body>
+
+<div class="login-box">
+    <h1>Welcome Back 👋</h1>
+    <p>Login to your account</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="error-message">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Login</button>
+    </form>
+    <div class="social-login">
+        <a href="{% provider_login_url 'google' %}" class="google-btn">
+           Login with Google
+        </a>
+    </div>
+
+
+    <div class="signup-link">
+        <a href="{% url 'signup' %}">Don't have an account? Sign Up</a>
+    </div>
+</div>
+
+</body>
+</html>

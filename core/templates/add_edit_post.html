@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 30px auto; padding: 20px; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+
+    <h2 style="text-align:center; margin-bottom: 20px;">
+        {% if form.instance.pk %}
+            Edit Post
+        {% else %}
+            Add Post
+        {% endif %}
+    </h2>
+
+    <form method="POST" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+
+        <div style="margin-bottom: 15px;">
+            {{ form.title.label_tag }}<br>
+            {{ form.title }}
+            {{ form.title.errors }}
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            {{ form.description.label_tag }}<br>
+            {{ form.description }}
+            {{ form.description.errors }}
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            {{ form.image.label_tag }}<br>
+            {{ form.image }}
+            {{ form.image.errors }}
+
+            {% if form.instance.pk and form.instance.image %}
+                <p>Current Image:</p>
+                <img src="{{ form.instance.image.url }}" style="max-width:100%; border:1px solid #ccc; padding:5px;">
+            {% endif %}
+        </div>
+
+        <button type="submit" style="padding:10px 20px; background:#4CAF50; color:#fff; border:none; border-radius:5px;">
+            {% if form.instance.pk %} Update Post {% else %} Add Post {% endif %}
+        </button>
+    </form>
+</div>
+{% endblock %}
